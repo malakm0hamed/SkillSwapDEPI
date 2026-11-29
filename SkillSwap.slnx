@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="SkillSwap.Matching.Tests/SkillSwap.Matching.Tests.csproj" />
+  <Project Path="SkillSwap.API/SkillSwap.API.csproj" />
+</Solution>

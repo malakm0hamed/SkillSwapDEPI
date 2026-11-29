@@ -1,0 +1,249 @@
+/* ========================================================================
+   SkillSwap Design System  —  skillswap.css
+   Member 2: Skills & Matching
+   ======================================================================== */
+
+/* ── 1. CSS Custom Properties ─────────────────────────────────────────────── */
+:root {
+  --ss-primary:      #3730A3;
+  --ss-primary-dark: #1E1B6E;
+  --ss-mint:         #14B88A;
+  --ss-gold:         #F5B73B;
+  --ss-bg:           #EEF0FF;
+  --ss-card-radius:  16px;
+  --ss-shadow:       0 2px 16px rgba(55, 48, 163, 0.08);
+  --ss-shadow-hover: 0 8px 32px rgba(55, 48, 163, 0.16);
+  --ss-transition:   0.22s cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Score ring */
+  --score-pct: 0%;
+}
+
+/* ── 2. Global ─────────────────────────────────────────────────────────────── */
+body {
+  background-color: var(--ss-bg);
+  color: #1a1a2e;
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── 3. Navbar ──────────────────────────────────────────────────────────────── */
+.ss-navbar {
+  background: linear-gradient(135deg, var(--ss-primary-dark) 0%, var(--ss-primary) 100%);
+  box-shadow: 0 2px 12px rgba(30, 27, 110, 0.3);
+}
+
+/* ── 4. Hero Sections ───────────────────────────────────────────────────────── */
+.ss-browse-hero {
+  background: linear-gradient(135deg, var(--ss-primary) 0%, var(--ss-primary-dark) 100%);
+}
+
+.ss-matches-hero {
+  background: linear-gradient(135deg, var(--ss-primary-dark) 0%, #2d3187 50%, var(--ss-primary) 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.ss-matches-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Ccircle cx='30' cy='30' r='28'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") repeat;
+}
+
+/* ── 5. Cards ───────────────────────────────────────────────────────────────── */
+.ss-user-card,
+.ss-match-card {
+  border: 1px solid rgba(55, 48, 163, 0.08);
+  transition: transform var(--ss-transition), box-shadow var(--ss-transition);
+  box-shadow: var(--ss-shadow);
+}
+
+.ss-user-card:hover,
+.ss-match-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--ss-shadow-hover);
+}
+
+.ss-mutual-card {
+  border-color: var(--ss-mint) !important;
+  border-width: 1.5px !important;
+}
+
+/* ── 6. Avatar circle ───────────────────────────────────────────────────────── */
+.ss-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--ss-primary) 0%, var(--ss-primary-dark) 100%);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+
+/* ── 7. Score circle (Browse cards) ────────────────────────────────────────── */
+.ss-score-circle {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: conic-gradient(
+    var(--ss-mint) 0% var(--score-pct),
+    #dee2e6 var(--score-pct) 100%
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.ss-score-circle::before {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border-radius: 50%;
+  background: white;
+}
+
+.ss-score-text {
+  position: relative;
+  z-index: 1;
+  font-size: .65rem;
+  font-weight: 700;
+  color: var(--ss-primary-dark);
+}
+
+/* ── 8. Score ring (Matches page — larger) ───────────────────────────────────── */
+.ss-score-ring {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: conic-gradient(
+    var(--ss-mint) 0% var(--score-pct),
+    #dee2e6 var(--score-pct) 100%
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.ss-score-ring::before {
+  content: '';
+  position: absolute;
+  inset: 7px;
+  border-radius: 50%;
+  background: white;
+}
+
+.ss-score-ring-text {
+  position: relative;
+  z-index: 1;
+  font-size: .78rem;
+  color: var(--ss-primary-dark);
+}
+
+/* ── 9. Badges & Chips ──────────────────────────────────────────────────────── */
+.ss-gold-pill {
+  background: var(--ss-gold);
+  color: #333;
+  font-weight: 600;
+  padding: .35em .8em;
+  border-radius: 20px;
+}
+
+.ss-mutual-badge {
+  background-color: var(--ss-mint);
+  color: #fff;
+}
+
+.ss-new-badge {
+  background-color: var(--ss-gold);
+  color: #333;
+}
+
+.ss-mint-badge {
+  background-color: var(--ss-mint);
+  color: #fff;
+}
+
+/* Level chips */
+.ss-chip-beginner {
+  background-color: #f1f3f5;
+  color: #495057;
+  border: 1px solid #dee2e6;
+}
+
+.ss-chip-intermediate {
+  background-color: #e0e0ff;
+  color: var(--ss-primary);
+  border: 1px solid #c5c6ff;
+}
+
+.ss-chip-advanced {
+  background-color: var(--ss-primary);
+  color: #fff;
+}
+
+/* ── 10. Skill row (My Skills page) ─────────────────────────────────────────── */
+.ss-skill-row {
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(55, 48, 163, 0.07);
+  transition: background var(--ss-transition);
+}
+
+.ss-skill-row:hover {
+  background: rgba(255, 255, 255, 0.95);
+}
+
+/* ── 11. Skill info box (Match cards) ─────────────────────────────────────────── */
+.ss-skill-info-box {
+  background: rgba(55, 48, 163, 0.04);
+  border: 1px solid rgba(55, 48, 163, 0.08);
+}
+
+/* ── 12. Footer ──────────────────────────────────────────────────────────────── */
+.ss-footer {
+  background: rgba(55, 48, 163, 0.05);
+  border-top: 1px solid rgba(55, 48, 163, 0.08);
+  margin-top: auto;
+}
+
+/* ── 13. Dev login page ──────────────────────────────────────────────────────── */
+.ss-dev-login {
+  min-height: 100vh;
+  background: repeating-linear-gradient(
+    45deg,
+    #fff3cd 0px,
+    #fff3cd 10px,
+    #fff 10px,
+    #fff 50px
+  );
+}
+
+/* ── 14. Responsive utilities ────────────────────────────────────────────────── */
+.min-width-0 { min-width: 0; }
+
+@media (max-width: 575.98px) {
+  .ss-score-ring {
+    width: 48px;
+    height: 48px;
+  }
+  .ss-score-ring-text {
+    font-size: .65rem;
+  }
+}
+
+/* ── 15. Accessibility: focus rings ─────────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--ss-primary);
+  outline-offset: 2px;
+}
