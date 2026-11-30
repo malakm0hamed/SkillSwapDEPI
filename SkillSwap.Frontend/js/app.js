@@ -39,9 +39,13 @@
     const method = (options.method || "GET").toUpperCase();
     const headers = { Accept: "application/json", ...(options.headers || {}) };
     const requestOptions = { ...options, method, headers, credentials: "include" };
-    if (options.body !== undefined && typeof options.body !== "string") {
-      headers["Content-Type"] = "application/json";
-      requestOptions.body = JSON.stringify(options.body);
+    if (options.body instanceof FormData) {
+        requestOptions.body = options.body;
+        delete headers["Content-Type"];
+    }
+    else if (options.body !== undefined && typeof options.body !== "string") {
+        headers["Content-Type"] = "application/json";
+        requestOptions.body = JSON.stringify(options.body);
     }
     if (!["GET", "HEAD", "OPTIONS"].includes(method)) {
       headers["X-XSRF-TOKEN"] = await getCsrfToken();
@@ -77,6 +81,13 @@
     }
     toast(error.message || "The request could not be completed.", "danger");
   }
+  // Shared API helpers for Learning & Reviews
+  window.SkillSwap = Object.freeze({
+      api,
+      escapeHtml,
+      toast,
+      handleError
+  });
 
   async function loadNavigation() {
     const nav = document.getElementById("app-nav");
@@ -112,7 +123,8 @@
       "dev-login": "dev-login.html",
       "my-skills": "my-skills.html",
       browse: "browse.html",
-      matches: "matches.html"
+      matches: "matches.html",
+      "learning-plans": "learning-plans.html"
     }[page];
     const link = (href, label, icon) => `<li class="nav-item"><a class="nav-link ${current === href ? "active" : ""}" href="${href}"><i class="bi ${icon} me-1"></i>${label}</a></li>`;
     return `<div class="container-xl">
@@ -124,6 +136,7 @@
           ${link("matches.html", "Matches", "bi-stars")}
           ${link("my-skills.html", "My Skills", "bi-mortarboard")}
           ${link("browse.html", "Browse", "bi-search")}
+          ${link("learning-plans.html", "Learning Plans", "bi-journal-bookmark")}
         </ul>
         <div class="d-flex align-items-center gap-2">
           <span class="badge ss-gold-pill"><i class="bi bi-circle-fill me-1" style="font-size:.5rem;vertical-align:middle;"></i>5 Credits</span>
