@@ -3,8 +3,11 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using SkillSwap.Data;
+using SkillSwap.Features.Learning.Data;
 using SkillSwap.Features.Matching.Data;
 using SkillSwap.Features.Matching.Services;
+using SkillSwap.Features.Learning.Services;
+using SkillSwap.Features.Reviews.Services;
 using SkillSwap.Infrastructure;
 using SkillSwap.Shared.Stubs;
 
@@ -70,6 +73,11 @@ builder.Services.ConfigureApplicationCookie(options =>
 builder.Services.AddScoped<ISkillService, SkillService>();
 builder.Services.AddScoped<IMatchService, MatchService>();
 builder.Services.AddScoped<ICompletedSessionsProvider, StubCompletedSessionsProvider>();
+// Learning & Reviews Services - Member 5
+
+builder.Services.AddScoped<ILearningPlanService, LearningPlanService>();
+builder.Services.AddScoped<IDeliverableService, DeliverableService>();
+builder.Services.AddScoped<IReviewService, ReviewService>();
 
 builder.Services.AddScoped<ApiAntiforgeryFilter>();
 builder.Services.AddControllers(options => options.Filters.AddService<ApiAntiforgeryFilter>())
@@ -115,6 +123,9 @@ app.MapControllers();
 app.MapOpenApi();
 
 if (app.Environment.IsDevelopment())
+{
     await MatchingSeeder.SeedAsync(app.Services);
+    await LearningSeeder.SeedAsync(app.Services);
+}
 
 app.Run();
